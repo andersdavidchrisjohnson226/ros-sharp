@@ -15,20 +15,16 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-using System.Xml.Linq;
 
-namespace Urdf
+using UnityEngine;
+
+public class SpotLightManager : MonoBehaviour
 {
-    public class Origin
+
+    public Transform Target;
+
+    private void Update()
     {
-        public double[] Xyz;
-        public double[] Rpy;
-
-        public Origin(XElement node)
-        {
-            Xyz = node.Attribute("xyz") != null ? node.Attribute("xyz").ReadDoubleArray() : null;
-            Rpy = node.Attribute("rpy") != null ? node.Attribute("rpy").ReadDoubleArray() : null;
-        }
-
+        transform.LookAt(Target);
     }
 }
