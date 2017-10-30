@@ -19,6 +19,7 @@ using UnityEngine;
 
 namespace RosSharp
 {
+    [RequireComponent(typeof(HingeJoint))]
     public class JointStateManager : MonoBehaviour
     {
         public int JointStateId;
