@@ -27,10 +27,13 @@ namespace RosSharp
 
         private bool isKinematic = true;
 
-        private static string kinematicButtonOn = "Set Rigidbodies Kinematic";
-        private static string kinematicButtonOff = "Set Rigidbodies Non-Kinematic";
-
-        private string kinematicButtonLabel = kinematicButtonOff;
+        private string kinematicButtonLabel
+        {
+            get
+            {
+                return (isKinematic ? "Set Rigidbodies Non-Kinematic" : "Set Rigidbodies Kinematic");
+            }
+        }
 
         public override void OnInspectorGUI()
         {
@@ -43,15 +46,12 @@ namespace RosSharp
                 {
                     isKinematic = false;
                     kinematicPatcher.SetKinematic(false);
-                    kinematicButtonLabel = kinematicButtonOn;
                 }
                 else
                 {
                     isKinematic = true;
                     kinematicPatcher.SetKinematic(true);
-                    kinematicButtonLabel = kinematicButtonOff;
                 }
-
             }
         }
     }

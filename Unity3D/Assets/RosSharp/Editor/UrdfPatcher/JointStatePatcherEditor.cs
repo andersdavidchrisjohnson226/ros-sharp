@@ -30,7 +30,7 @@ namespace RosSharp
             jointStatePatcher = (JointStatePatcher)target;
             DrawDefaultInspector();
 
-            if (GUILayout.Button("apply JointStateManagers"))
+            if (GUILayout.Button("Apply JointStateManagers"))
                 jointStatePatcher.patch();
 
             Application.runInBackground = true;
