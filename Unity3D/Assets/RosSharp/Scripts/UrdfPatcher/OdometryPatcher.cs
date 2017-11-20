@@ -32,6 +32,7 @@ namespace RosSharp
                 DestroyImmediate(odometryTransformApplyer);
 
             UrdfModel.AddComponent<OdometryTransformManager>();
+            Application.runInBackground = true;
         }
     }
 }
