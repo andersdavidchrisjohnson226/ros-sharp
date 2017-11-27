@@ -70,14 +70,12 @@ namespace RosSharp.UrdfImporter
 
             inertial.inertia.SetInertia(rigidbody);
 
-            RigidBodyUrdfDataManager rigidBodyUrdfDataManager
-                = gameObject.AddComponent<RigidBodyUrdfDataManager>();
-
-            rigidBodyUrdfDataManager.GetValuesFromUrdf(
+            RigidbodyData rigidbodyData = gameObject.AddComponent<RigidbodyData>();
+            rigidbodyData.GetValuesFromUrdf(
                 rigidbody.centerOfMass,
                 rigidbody.inertiaTensor,
                 rigidbody.inertiaTensorRotation);
-            rigidBodyUrdfDataManager.UseUrdfData = true;
+            rigidbodyData.UseUrdfData = true;
 
             return rigidbody;
         }

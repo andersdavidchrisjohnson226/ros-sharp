@@ -21,8 +21,8 @@ using UnityEditor;
 namespace RosSharp
 {
     
-    [CustomEditor(typeof(JointLimitsManager))]
-    public class JointLimitsManagerEditor : Editor
+    [CustomEditor(typeof(LargeJointLimitsFix))]
+    public class LargeJointLimitsFixEditor : Editor
     {
         private const float toleranceThreshold = 10;
 
@@ -30,28 +30,28 @@ namespace RosSharp
         {
             base.OnInspectorGUI();
 
-            JointLimitsManager jointLimitsManager = (JointLimitsManager)target;
+            LargeJointLimitsFix largeJointLimitsFix = (LargeJointLimitsFix)target;
             //if (EditorGUILayout.Foldout(true, "Angles"))
 
             EditorGUILayout.BeginHorizontal();
-            EditorGUILayout.LabelField("Actual Angle:", jointLimitsManager.AngleActual.ToString());
-            EditorGUILayout.LabelField("Actual Rotation No.:", jointLimitsManager.RotationNumberActual.ToString());
+            EditorGUILayout.LabelField("Actual Angle:", largeJointLimitsFix.AngleActual.ToString());
+            EditorGUILayout.LabelField("Actual Rotation No.:", largeJointLimitsFix.RotationNumberActual.ToString());
             EditorGUILayout.EndHorizontal();
 
             EditorGUILayout.BeginHorizontal();
-            EditorGUILayout.LabelField("Min Angle:", jointLimitsManager.AngleLimitMin.ToString());
-            EditorGUILayout.LabelField("Min. No. of Rotations:", jointLimitsManager.RotationLimitMin.ToString());
+            EditorGUILayout.LabelField("Min Angle:", largeJointLimitsFix.AngleLimitMin.ToString());
+            EditorGUILayout.LabelField("Min. No. of Rotations:", largeJointLimitsFix.RotationLimitMin.ToString());
             EditorGUILayout.EndHorizontal();
 
             EditorGUILayout.BeginHorizontal();
-            EditorGUILayout.LabelField("Max Angle:", jointLimitsManager.AngleLimitMax.ToString());
-            EditorGUILayout.LabelField("Max. No. of Rotations:", jointLimitsManager.RotationLimitMax.ToString());
+            EditorGUILayout.LabelField("Max Angle:", largeJointLimitsFix.AngleLimitMax.ToString());
+            EditorGUILayout.LabelField("Max. No. of Rotations:", largeJointLimitsFix.RotationLimitMax.ToString());
             EditorGUILayout.EndHorizontal();
 
-            if (180-jointLimitsManager.AngleLimitMin< toleranceThreshold)
+            if (180-largeJointLimitsFix.AngleLimitMin< toleranceThreshold)
                 EditorGUILayout.HelpBox("Min. Angle is close to +180° where this fix will not work properly. Please increase tolerance.", MessageType.Warning);
 
-            if (180 - jointLimitsManager.AngleLimitMin < toleranceThreshold)
+            if (180 - largeJointLimitsFix.AngleLimitMin < toleranceThreshold)
                 EditorGUILayout.HelpBox("Max. Angle is close to -180° where this fix will not work properly. Please increase tolerance.", MessageType.Warning);
 
         }

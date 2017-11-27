@@ -21,7 +21,7 @@ namespace RosSharp
 {
     [RequireComponent(typeof(HingeJoint))]
     [ExecuteInEditMode]
-    public class JointLimitsManager : MonoBehaviour
+    public class LargeJointLimitsFix : MonoBehaviour
     {
         public float LargeAngleLimitMin;
         public float LargeAngleLimitMax;
