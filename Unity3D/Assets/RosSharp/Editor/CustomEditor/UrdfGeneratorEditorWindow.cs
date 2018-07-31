@@ -32,7 +32,7 @@ namespace RosSharp.UrdfImporter
                 "urdf");
 
             if (urdfFile != "")
-                RobotCreator.Create(urdfFile);
+                RobotFactory.Create(urdfFile);
 
         }
     }
