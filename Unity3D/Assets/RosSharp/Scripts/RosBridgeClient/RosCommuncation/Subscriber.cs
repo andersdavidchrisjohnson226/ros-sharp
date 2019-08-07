@@ -19,7 +19,7 @@ using UnityEngine;
 namespace RosSharp.RosBridgeClient
 {
     [RequireComponent(typeof(RosConnector))]
-    public abstract class Subscriber<T> : MonoBehaviour where T : Message
+    public abstract class Subscriber<T> : MonoBehaviour where T: Message
     {
         public string Topic;
         public float TimeStep;
@@ -43,5 +43,6 @@ namespace RosSharp.RosBridgeClient
         }
 
         protected abstract void ReceiveMessage(T message);
+
     }
 }
