@@ -32,7 +32,7 @@ using rosapi = RosSharp.RosBridgeClient.MessageTypes.Rosapi;
 // ROS2:
 // ros2 launch rosbridge_server rosbridge_websocket.launch
 // ros2 topic echo /pub_test
-// ros2 topic pub /sub_test std_msgs/String "data: subscription test message data"
+// ros2 topic pub -r 50 /sub_test std_msgs/String "data: subscription test message data"
 
 
 namespace RosSharp.RosBridgeClientTest
