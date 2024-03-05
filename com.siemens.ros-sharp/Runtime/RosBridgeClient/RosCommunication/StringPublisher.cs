@@ -41,11 +41,7 @@ namespace RosSharp.RosBridgeClient
         }
         public void UpdateMessage()
         {
-            #if ROS2
-            message.data = StringData + " ROS2!";
-            #else
-            message.data = StringData + " ROS1!";
-            #endif
+            message.data = StringData;
             Publish(message);
         }
 
