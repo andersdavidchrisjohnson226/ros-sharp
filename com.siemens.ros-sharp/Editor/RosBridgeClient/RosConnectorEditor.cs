@@ -47,21 +47,8 @@ namespace RosSharp.RosBridgeClient
             // Set scripting define symbols
             PlayerSettings.SetScriptingDefineSymbolsForGroup(targetGroup, defines);
 
-            // Execute Assembly Builder (for specific assembliy update, check RebuildAssemblies)
+            // Execute Assembly Builder
             AssetDatabase.Refresh();
-        }
-
-        private static void RebuildAssemblies()
-        {
-            // Pick desired assembly (or all in this example)   
-            string[] allAssemblyPaths = AssetDatabase.GetAllAssetPaths();
-            foreach (string assemblyPath in allAssemblyPaths)
-            {
-                if (assemblyPath.EndsWith(".asmdef"))
-                {
-                    AssetDatabase.ImportAsset(assemblyPath, ImportAssetOptions.ForceUpdate);
-                }
-            }
         }
     }
 }
