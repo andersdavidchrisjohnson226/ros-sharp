@@ -53,7 +53,7 @@ namespace RosSharp.RosBridgeClient.MessageGeneration
             }
             EditorGUILayout.EndHorizontal();
 
-            if (GUILayout.Button("GENERATE!"))
+            if (GUILayout.Button("Generate"))
             {
                 if (inPath.Equals(""))
                 {
