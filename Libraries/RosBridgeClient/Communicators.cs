@@ -91,8 +91,6 @@ namespace RosSharp.RosBridgeClient
 
         internal override void Receive(string message, ISerializer serializer)
         {
-            //string replacedString = message.Replace("null", "0.0");
-            //SubscriptionHandler.Invoke(serializer.Deserialize<T>(replacedString));
             SubscriptionHandler.Invoke(serializer.Deserialize<T>(message));
         }
     }

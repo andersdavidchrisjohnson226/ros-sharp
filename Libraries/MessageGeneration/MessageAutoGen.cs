@@ -25,7 +25,6 @@ namespace RosSharp.RosBridgeClient.MessageGeneration
 
     public class MessageAutoGen
     {
-        public static bool isRos2 = true;
         public static List<string> GenerateSingleMessage(string inPath, string outPath, string rosPackageName = "", bool verbose = false)
         {
             // If no ROS package name is provided, extract from path
@@ -53,12 +52,14 @@ namespace RosSharp.RosBridgeClient.MessageGeneration
                     throw new MessageParserException("Unexpected number of sections. Simple message should have 1 section.");
                 }
 
-                MessageParser parser = new MessageParser(listOfTokens[0], outPath, rosPackageName, "msg", MsgAutoGenUtilities.builtInTypesMapping, MsgAutoGenUtilities.builtInTypesDefaultInitialValues, isRos2: isRos2);
+                MessageParser parser = new MessageParser(listOfTokens[0], outPath, rosPackageName, "msg", MsgAutoGenUtilities.builtInTypesMapping, MsgAutoGenUtilities.builtInTypesDefaultInitialValues);
                 parser.Parse();
                 return parser.GetWarnings();
             }
             else {
-                Console.WriteLine(inFileName + " will not be generated, needs manuel attention.");
+                if (verbose) {
+                    Console.WriteLine(inFileName + " will not be generated");
+                }
                 return new List<string>();
             }
         }

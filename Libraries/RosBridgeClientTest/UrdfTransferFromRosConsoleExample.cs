@@ -27,22 +27,16 @@ namespace RosSharp.RosBridgeClientTest
     {
         public static void Main(string[] args)
         {
-            string uri = "ws://localhost:9090";
+            string uri = "ws://192.168.56.102:9090";
 
             for (int i = 1; i < 3; i++)
             {
                 RosBridgeClient.Protocols.WebSocketNetProtocol webSocketNetProtocol = new RosBridgeClient.Protocols.WebSocketNetProtocol(uri);
                 RosSocket rosSocket = new RosSocket(webSocketNetProtocol);
-
-#if !ROS2       // <param_name>
                 string urdfParameter = "/robot_description";
-                string robotNameParameter = "/robot/name";
-#else           // <node_name>:<param_name>
-                string urdfParameter = "robot_state_publisher:robot_description";
-                string robotNameParameter = "turtlebot4:robot_name";
-#endif
+
                 // Publication:
-                UrdfTransferFromRos urdfTransferFromRos = new UrdfTransferFromRos(rosSocket, System.IO.Directory.GetCurrentDirectory(), urdfParameter, robotNameParameter);
+                UrdfTransferFromRos urdfTransferFromRos = new UrdfTransferFromRos(rosSocket, System.IO.Directory.GetCurrentDirectory(), urdfParameter);
                 urdfTransferFromRos.Transfer();
 
                 urdfTransferFromRos.Status["robotNameReceived"].WaitOne();
