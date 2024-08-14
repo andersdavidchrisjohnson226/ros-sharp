@@ -27,35 +27,36 @@ namespace RosSharp.RosBridgeClient
     public class RosSocket
     {
         public IProtocol protocol;
-        public enum SerializerEnum { Microsoft, Newtonsoft_JSON }
+        public enum SerializerEnum { Microsoft, Newtonsoft_JSON, Newtonsoft_BSON}
 
-        public SerializerEnum SerializerType;
-        
-        private readonly Dictionary<SerializerEnum, ISerializer> serializerDictionary = new Dictionary<SerializerEnum, ISerializer>()
-        {
-            { SerializerEnum.Microsoft, new MicrosoftSerializer()},
-            { SerializerEnum.Newtonsoft_JSON, new NewtonsoftJsonSerializer()}
-        };
         private Dictionary<string, Publisher> Publishers = new Dictionary<string, Publisher>();
         private Dictionary<string, Subscriber> Subscribers = new Dictionary<string, Subscriber>();
         private Dictionary<string, ServiceProvider> ServiceProviders = new Dictionary<string, ServiceProvider>();
         private Dictionary<string, ServiceConsumer> ServiceConsumers = new Dictionary<string, ServiceConsumer>();
-        internal ISerializer Serializer;
+        private ISerializer Serializer;
         private object SubscriberLock = new object();
 
         public RosSocket(IProtocol protocol, SerializerEnum serializer = SerializerEnum.Microsoft)
         {
             this.protocol = protocol;
-
-            if (serializerDictionary.TryGetValue(serializer, out Serializer))
+            switch (serializer)
             {
-                SerializerType = serializer;
+                case SerializerEnum.Microsoft:
+                    {
+                        Serializer = new MicrosoftSerializer();
+                        break;
+                    }
+                case SerializerEnum.Newtonsoft_JSON:
+                    {
+                        Serializer = new NewtonsoftJsonSerializer();
+                        break;
+                    }
+                case SerializerEnum.Newtonsoft_BSON:
+                    {
+                        Serializer = new NewtonsoftBsonSerializer();
+                        break;
+                    }
             }
-            else
-            {
-                throw new ArgumentException("Invalid serializer type specified.");
-            }
-
             this.protocol.OnReceive += (sender, e) => Receive(sender, e);
             this.protocol.Connect();
         }
