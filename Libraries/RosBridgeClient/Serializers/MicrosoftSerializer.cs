@@ -37,7 +37,6 @@ namespace RosSharp.RosBridgeClient
         {
             return JsonSerializer.Deserialize<T>(json);
         }
-
     }
 
     internal class MicrosoftJsonObject : DeserializedObject
