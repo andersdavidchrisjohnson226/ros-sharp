@@ -19,7 +19,7 @@ namespace RosSharp.RosBridgeClient
 {
     public class StringSubscriber : UnitySubscriber<MessageTypes.Std.String>
     {
-        private bool isMessageReceived;
+        public bool isMessageReceived;
         private string messageData;
 
         protected override void Start()
