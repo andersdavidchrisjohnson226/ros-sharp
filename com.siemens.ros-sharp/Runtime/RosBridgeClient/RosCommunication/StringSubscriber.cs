@@ -14,7 +14,7 @@ limitations under the License.
 */
 
 using UnityEngine;
-using UnityEditor;
+// using UnityEditor;
 
 namespace RosSharp.RosBridgeClient
 {
